@@ -1,0 +1,30 @@
+import { useEffect } from 'react';
+import { Routes, Route, Link, useLocation } from 'react-router-dom';
+import { SiteLayout } from './templates/SiteLayout';
+import { HomePage } from './pages/HomePage';
+import { AdminPage } from './pages/AdminPage';
+import { Services } from './components/organisms/Services';
+import { Gallery } from './components/organisms/Gallery';
+import { ReviewsSection } from './components/organisms/ReviewsSection';
+import { Contact } from './components/organisms/Contact';
+import { config } from './data/config';
+import { useProjects } from './hooks/useProjects';
+
+export function App() {
+  const { projects, add, remove } = useProjects();
+  const { pathname } = useLocation();
+  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  return (
+    <Routes>
+      <Route element={<SiteLayout config={config} />}>
+        <Route index element={<HomePage config={config} projects={projects} reviews={null} galleryError={false} reviewError={false} />} />
+        <Route path="services" element={<main><Services config={config} /></main>} />
+        <Route path="gallery" element={<main><Gallery config={config} projects={projects} galleryError={false} /></main>} />
+        <Route path="reviews" element={<main><ReviewsSection config={config} reviews={null} reviewError={false} /></main>} />
+        <Route path="contact" element={<main><Contact config={config} /></main>} />
+        <Route path="admin" element={<AdminPage projects={projects} add={add} remove={remove} />} />
+        <Route path="*" element={<main className="wrap section"><h1>Page not found</h1><Link to="/">Return home</Link></main>} />
+      </Route>
+    </Routes>
+  );
+}
