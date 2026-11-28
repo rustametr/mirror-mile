@@ -1,30 +1,17 @@
 # Mirror Mile Auto Detailing
 
-Frontend-only React + TypeScript + Vite website using Atomic Design and React Router.
+React + TypeScript + Vite + React Router. Atomic Design components. Frontend only.
 
-## Getting started
+## Run
 
-Use Node.js 22 or later.
+Use Node 22+, then yarn install and yarn dev. Open http://localhost:5173. Run yarn build for type checking and production output, yarn format for formatting.
 
-```sh
-yarn install
-yarn dev
-```
+## Configuration
 
-Open http://localhost:5173 and /admin for the local gallery editor.
+Edit src/data/config.ts for your verified phone, email, Facebook and Google profile. Edit src/data/packages.ts for verified prices and services. The reference design uses example prices and reviews; these have not been treated as real business facts.
 
-Run `yarn build` to type-check and build the site, and `yarn format` to format source files.
+The public home page reproduces the supplied screenshot layout. Images in public/images are low-resolution crops of the supplied references (replace with original full-resolution assets before publishing). The typeface is an approximation loaded from Google Fonts with fallbacks.
 
-## Structure
+Routes: /, /services, /packages, /gallery, /reviews, /contact, /admin. Home navigation uses React Router links with section hashes. Configure host SPA fallback.
 
-- src/components/atoms — reusable primitives
-- src/components/molecules — cards and action controls
-- src/components/organisms — page sections
-- src/templates — shared layout
-- src/pages — home and gallery editor
-- src/hooks — local gallery state
-- src/data — business configuration and packages
-
-Set phone, Facebook and Google links in src/data/config.ts.
-
-Gallery edits are stored locally in the current browser only. Admin authentication and live Google reviews require a later integration. No API keys or backend are included. Configure production hosting to serve index.html for all React Router routes.
+Gallery uploads are local to the current browser, with no authentication. Google review UI is ready but live reviews require future integration. Quote form prepares a message, opens an email draft if configured, or lets customers copy the request and open Instagram; it does not automatically transmit submissions. Do not publish the admin route as a secure dashboard.
