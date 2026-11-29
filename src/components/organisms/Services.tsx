@@ -10,6 +10,6 @@ const services = [
 export function Services({config: _config}: {config: Config}) {
  return <section className="section" id="services"><div className="wrap split services-layout">
   <div><Eyebrow>SERVICES</Eyebrow><h2>Craft you can<br/>see yourself in</h2><div className="service-list">{services.map(([number,title,description])=><ServiceRow key={number} number={number} title={title} description={description}/>)}</div></div>
-  <div className="service-images"><img src="/images/polish.webp" alt="Machine polishing" loading="lazy"/><img src="/images/interior.webp" alt="Interior detailing" loading="lazy"/></div>
+  <div className="service-images"><img src="/images/polish.png" alt="Machine polishing" loading="lazy"/><img src="/images/interior.png" alt="Interior detailing" loading="lazy"/></div>
  </div></section>;
 }
