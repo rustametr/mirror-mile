@@ -1,4 +1,13 @@
 import type { ReactNode } from 'react';
-export function Eyebrow({ children }: { children: ReactNode }) {
-  return <p className="eyebrow">{children}</p>;
-}
+
+type EyebrowProps = {
+	children: ReactNode;
+};
+
+export const Eyebrow = ({ children }: EyebrowProps) => {
+	return (
+		<p className="eyebrow">
+			{children}
+		</p>
+	);
+};

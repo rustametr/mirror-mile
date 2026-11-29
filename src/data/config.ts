@@ -1,2 +1,9 @@
 import type { Config } from '../types';
-export const config:Config={phone:'',email:'',instagram:'https://www.instagram.com/mirror_mile_auto_detailing/',facebook:'',google:''};
+
+export const config: Config = {
+	phone: '',
+	email: '',
+	instagram: 'https://www.instagram.com/mirror_mile_auto_detailing/',
+	facebook: '',
+	google: '',
+};

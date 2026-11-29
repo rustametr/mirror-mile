@@ -1,3 +1,22 @@
 import type { ComponentPropsWithoutRef } from 'react';
-export function Button({className='',...props}:ComponentPropsWithoutRef<'button'>){return <button className={'button '+(className||'primary')} {...props}/>;}
-export function ButtonLink({className='',...props}:ComponentPropsWithoutRef<'a'>){return <a className={'button '+(className||'primary')} {...props}/>;}
+
+type ButtonProps = ComponentPropsWithoutRef<'button'>;
+type ButtonLinkProps = ComponentPropsWithoutRef<'a'>;
+
+export const Button = ({ className = '', ...props }: ButtonProps) => {
+	return (
+		<button
+			className={'button ' + (className || 'primary')}
+			{...props}
+		/>
+	);
+};
+
+export const ButtonLink = ({ className = '', ...props }: ButtonLinkProps) => {
+	return (
+		<a
+			className={'button ' + (className || 'primary')}
+			{...props}
+		/>
+	);
+};
