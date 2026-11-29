@@ -1,0 +1,31 @@
+.social a:hover {
+	color: var(--blue);
+}
+
+.contact-layout {
+	align-items: start;
+}
+
+.contact-layout h2 {
+	font-size: clamp(3.5rem,5vw,5rem);
+}
+
+.contact-info {
+	display: grid;
+	gap: 6px;
+	margin-top: 36px;
+}
+
+.social {
+	display: flex;
+	gap: 18px;
+	flex-wrap: wrap;
+	color: var(--blue);
+	margin-top: 24px;
+}
+
+@media(max-width:760px) {
+	.contact-layout {
+		gap: 36px;
+	}
+}

@@ -1,0 +1,26 @@
+.feature-card {
+	border: 1px solid var(--line);
+	background: var(--panel);
+	padding: 25px;
+	min-height: 150px;
+}
+
+.accent-line {
+	display: block;
+	width: 42px;
+	height: 4px;
+	background: var(--gradient);
+	margin-bottom: 22px;
+}
+
+.feature-card p {
+	font-size: 15px;
+	color: var(--muted);
+	margin-top: 8px;
+}
+
+@media(max-width:760px) {
+	.feature-card {
+		padding: 17px;
+	}
+}

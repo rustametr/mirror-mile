@@ -1,0 +1,14 @@
+.quote-form {
+	display: grid;
+	gap: 17px;
+}
+
+.quote-form .button {
+	margin-top: 6px;
+	width: 100%;
+}
+
+.quote-form p {
+	font-size: 14px;
+	color: var(--muted);
+}

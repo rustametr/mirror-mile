@@ -1,0 +1,42 @@
+.project {
+	border: 1px solid var(--line);
+	padding: 20px;
+	background: var(--panel);
+}
+
+.photos {
+	display: grid;
+	gap: 4px;
+}
+
+.photos.pair {
+	grid-template-columns: 1fr 1fr;
+}
+
+.photos figure {
+	margin: 0;
+	position: relative;
+}
+
+.photos img {
+	width: 100%;
+	aspect-ratio: 4/3;
+	object-fit: cover;
+}
+
+.photos figcaption {
+	position: absolute;
+	bottom: 8px;
+	left: 8px;
+	background: #05080bda;
+	padding: 4px 8px;
+	font-size: 10px;
+}
+
+.project h3 {
+	margin-top: 15px;
+}
+
+.project p {
+	color: var(--muted);
+}

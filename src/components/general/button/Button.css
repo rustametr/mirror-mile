@@ -1,0 +1,33 @@
+.button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 53px;
+	padding: 14px 28px;
+	font-weight: 700;
+	font-size: 15px;
+	border: 1px solid transparent;
+	color: #fff;
+	text-align: center;
+	transition: filter .2s,background .2s;
+}
+
+.primary,
+.gold {
+	background: var(--gradient);
+	box-shadow: 0 0 26px #007bff45;
+}
+
+.primary:hover,
+.gold:hover {
+	filter: brightness(1.13);
+}
+
+.outline {
+	background: transparent;
+	border-color: var(--line);
+}
+
+.outline:hover {
+	border-color: var(--blue);
+}

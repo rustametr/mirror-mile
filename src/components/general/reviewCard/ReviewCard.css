@@ -1,0 +1,26 @@
+.review {
+	border: 1px solid var(--line);
+	padding: 20px;
+	background: var(--panel);
+}
+
+.review p {
+	margin-top: 15px;
+}
+
+.review small {
+	color: var(--muted);
+}
+
+.review-author {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-top: 15px;
+}
+
+.review-author img {
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+}

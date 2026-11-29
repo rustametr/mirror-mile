@@ -1,0 +1,11 @@
+.feature-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 16px;
+}
+
+@media(max-width:760px) {
+	.feature-grid {
+		gap: 10px;
+	}
+}

@@ -15,3 +15,7 @@ The public home page reproduces the supplied screenshot layout. Images in public
 Routes: /, /services, /packages, /gallery, /reviews, /contact, /admin. Home navigation uses React Router links with section hashes. Configure host SPA fallback.
 
 Gallery uploads are local to the current browser, with no authentication. Google review UI is ready but live reviews require future integration. Quote form prepares a message, opens an email draft if configured, or lets customers copy the request and open Instagram; it does not automatically transmit submissions. Do not publish the admin route as a secure dashboard.
+
+## Component organization
+
+Shared components (previously atoms and molecules) live in `src/components/general`, and page sections in `src/components/organisms`. Each component, page, template and application entry has a named folder containing its TSX and colocated CSS. `src/main/Main.css` contains shared typography, tokens, reset and layout utilities. Styles are ordinary CSS, not CSS Modules.
