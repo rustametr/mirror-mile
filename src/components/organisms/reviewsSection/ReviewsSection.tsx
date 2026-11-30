@@ -1,6 +1,7 @@
 import type { Config, Reviews } from '../../../types';
 import { ReviewCard } from '../../general/reviewCard/ReviewCard';
 import { Eyebrow } from '../../general/eyebrow/Eyebrow';
+import { ReviewPlaceholder } from '../../general/reviewPlaceholder/ReviewPlaceholder';
 import './ReviewsSection.css';
 
 type ReviewsSectionProps = {
@@ -28,15 +29,23 @@ export const ReviewsSection = ({
 				</p>
 			)}
 			<div className="reviews">
-				{reviews?.reviews.map((r, i) => (
-					<ReviewCard
-						key={i}
-						review={r}
-					/>
-				))}
+				{reviews?.reviews.length ? (
+					reviews.reviews.map((review, index) => (
+						<ReviewCard
+							key={index}
+							review={review}
+						/>
+					))
+				) : (
+					<>
+						<ReviewPlaceholder />
+						<ReviewPlaceholder />
+						<ReviewPlaceholder />
+					</>
+				)}
 			</div>
 			{!reviews?.reviews.length && (
-				<p className="muted">
+				<p className="muted reviews-note">
 					{reviewError
 						? 'Google reviews are temporarily unavailable.'
 						: 'Customer reviews will appear here once our Google profile is connected.'}

@@ -1,0 +1,97 @@
+.review-placeholder {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	min-height: 270px;
+	padding: 27px;
+	border: 1px solid var(--line);
+	background: var(--panel);
+	transition: border-color .2s;
+}
+
+.review-placeholder:hover {
+	border-color: var(--blue);
+}
+
+.review-placeholder-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 23px;
+}
+
+.review-placeholder-stars {
+	color: var(--blue);
+	font-size: 23px;
+	letter-spacing: .06em;
+	line-height: 1;
+}
+
+.review-placeholder-source {
+	color: var(--muted);
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: .12em;
+}
+
+.review-placeholder p {
+	margin-top: 12px;
+	color: var(--muted);
+	font-size: 14px;
+}
+
+.review-placeholder-lines {
+	display: grid;
+	gap: 8px;
+	margin: 20px 0 25px;
+}
+
+.review-placeholder-lines span {
+	height: 5px;
+	width: 90%;
+	background: var(--line);
+}
+
+.review-placeholder-lines span:last-child {
+	width: 65%;
+}
+
+.review-placeholder-author {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-top: auto;
+	padding-top: 19px;
+	border-top: 1px solid var(--line);
+}
+
+.review-placeholder-avatar {
+	display: grid;
+	place-items: center;
+	flex-shrink: 0;
+	width: 40px;
+	height: 40px;
+	border: 1px solid var(--line);
+	border-radius: 50%;
+	background: var(--bg);
+	color: var(--muted);
+}
+
+.review-placeholder-avatar svg {
+	width: 22px;
+	height: 22px;
+}
+
+.review-placeholder-author strong {
+	display: block;
+	font-size: 13px;
+}
+
+.review-placeholder-author small {
+	display: block;
+	margin-top: 3px;
+	color: var(--muted);
+	font-size: 11px;
+}

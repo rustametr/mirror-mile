@@ -31,13 +31,11 @@ export const HomePage = ({
 			<Services config={config} />
 			<Packages />
 			<Process />
-			{projects.length > 0 && (
-				<Gallery
-					config={config}
-					projects={projects}
-					galleryError={galleryError}
-				/>
-			)}
+			<Gallery
+				config={config}
+				projects={projects}
+				galleryError={galleryError}
+			/>
 			<ReviewsSection
 				config={config}
 				reviews={reviews}
