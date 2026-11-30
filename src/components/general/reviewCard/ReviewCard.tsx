@@ -6,32 +6,44 @@ type ReviewCardProps = {
 	review: Review;
 };
 
-export const ReviewCard = ({ review: r }: ReviewCardProps) => {
+export const ReviewCard = ({ review }: ReviewCardProps) => {
 	return (
 		<article className="review">
-			<Stars rating={r.rating} />
-			<p>{r.text}</p>
+			<Stars rating={review.rating} />
+			<p>{review.text || 'Rating only'}</p>
 			<div className="review-author">
-				{r.photo && (
+				{review.photo && (
 					<img
-						src={r.photo}
+						src={review.photo}
 						alt=""
 						referrerPolicy="no-referrer"
 					/>
 				)}
-				{r.url ? (
+				{review.url ? (
 					<a
-						href={r.url}
+						className="review-author-link"
+						href={review.url}
 						target="_blank"
-						rel="noreferrer"
+						rel="noopener noreferrer"
 					>
-						{r.name}
+						{review.name}
 					</a>
 				) : (
-					r.name
+					review.name
 				)}
 			</div>
-			<small>{r.time} · Google Maps</small>
+			<small>{review.time} · Google Maps</small>
+			{review.reviewUrl && (
+				<a
+					className="review-original-link"
+					href={review.reviewUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label={'Read ' + review.name + '’s original Google review'}
+				>
+					Read original review ↗
+				</a>
+			)}
 		</article>
 	);
 };

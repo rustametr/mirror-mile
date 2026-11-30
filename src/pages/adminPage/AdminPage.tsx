@@ -73,8 +73,14 @@ export const AdminPage = ({
 		setError('');
 		setStatus('');
 
-		if (!title.trim() || !media.length) {
-			setError('Enter a project title and add at least one photo or video.');
+		if (!title.trim()) {
+			setError('Enter a project title.');
+
+			return;
+		}
+
+		if (!media.some((item) => item.stage === 'before') || !media.some((item) => item.stage === 'after')) {
+			setError('Add at least one before and one after photo or video.');
 
 			return;
 		}

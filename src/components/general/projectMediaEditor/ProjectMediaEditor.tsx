@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import type { ChangeEvent } from 'react';
 import type { MediaStage, ProjectMedia } from '../../../types';
 import { prepareProjectMedia, mediaStageLabels } from '../../../lib/projectMedia';
@@ -23,18 +23,14 @@ export const ProjectMediaEditor = ({
 	onChange,
 	onBusyChange,
 }: ProjectMediaEditorProps) => {
-	const inputRef = useRef<HTMLInputElement>(null);
 	const [processing, setProcessing] = useState(false);
 	const [error, setError] = useState('');
-	const [stage, setStage] = useState<MediaStage>('after');
 	const locked = disabled || processing;
 
-	const chooseFiles = async (event: ChangeEvent<HTMLInputElement>) => {
+	const chooseFiles = async (event: ChangeEvent<HTMLInputElement>, stage: MediaStage) => {
 		const files = Array.from(event.currentTarget.files ?? []);
 
-		if (inputRef.current) {
-			inputRef.current.value = '';
-		}
+		event.currentTarget.value = '';
 
 		if (!files.length || locked) {
 			return;
@@ -77,37 +73,35 @@ export const ProjectMediaEditor = ({
 
 	return (
 		<div className="project-media-editor">
-			<div className="media-editor-upload">
-				<label>
-					Media category
-					<select
-						value={stage}
-						disabled={locked}
-						onChange={(event) => setStage(event.target.value as MediaStage)}
-					>
-						{stages.map((value) => (
-							<option key={value} value={value}>{mediaStageLabels[value]}</option>
-						))}
-					</select>
-				</label>
-				<label>
-					Upload photos or videos
-					<input
-						ref={inputRef}
-						type="file"
-						multiple
-						accept="image/jpeg,image/png,image/webp,video/mp4,video/webm"
-						disabled={locked}
-						onChange={(event) => void chooseFiles(event)}
-					/>
-				</label>
-				<small className="muted">Images up to 20 MB · MP4/WebM up to 100 MB · 30 items per project</small>
-			</div>
+			{stages.map((stage) => (
+				<section
+					className="media-editor-upload"
+					key={stage}
+				>
+					<div className="media-editor-stage-heading">
+						<h3>{mediaStageLabels[stage]} media</h3>
+						<span className="muted">
+							{media.filter((item) => item.stage === stage).length} files · {stage === 'detail' ? 'Optional' : 'Required'}
+						</span>
+					</div>
+					<label>
+						Add {stage} photos or videos
+						<input
+							type="file"
+							multiple
+							accept="image/jpeg,image/png,image/webp,video/mp4,video/webm"
+							disabled={locked}
+							onChange={(event) => void chooseFiles(event, stage)}
+						/>
+					</label>
+				</section>
+			))}
+			<small className="muted">Images up to 20 MB · MP4/WebM up to 100 MB · 30 items per project</small>
 			{processing && <p role="status">Preparing media…</p>}
 			{error && <p role="alert" className="media-editor-error">{error}</p>}
-			<p className="muted">{media.length} / 30 media items. Choose a video as the cover to play it directly in the portfolio.</p>
+			<p className="muted">{media.length} / 30 media items. Choose featured media to prioritize its preview.</p>
 			<div className="media-editor-list">
-				{media.map((item) => (
+				{stages.flatMap((stage) => media.filter((item) => item.stage === stage)).map((item) => (
 					<div className="media-editor-item" key={item.id}>
 						<MediaPreview
 							media={item}
@@ -115,7 +109,7 @@ export const ProjectMediaEditor = ({
 						/>
 						<div className="media-editor-item-info">
 							<span className="media-editor-name">{item.name}</span>
-							<span className="muted">{item.kind === 'video' ? 'Video' : 'Photo'}</span>
+							<span className="muted">{mediaStageLabels[item.stage]} · {item.kind === 'video' ? 'Video' : 'Photo'}</span>
 							<label>
 								Category
 								<select

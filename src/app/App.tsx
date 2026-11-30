@@ -13,6 +13,7 @@ import { ProjectPage } from '../pages/projectPage/ProjectPage';
 import { ReviewsSection } from '../components/organisms/reviewsSection/ReviewsSection';
 import { Contact } from '../components/organisms/contact/Contact';
 import { config } from '../data/config';
+import { googleReviews } from '../data/googleReviews';
 import { useProjects } from '../hooks/useProjects';
 import './App.css';
 
@@ -42,7 +43,7 @@ export const App = () => {
 						<HomePage
 							config={config}
 							projects={projects}
-							reviews={null}
+							reviews={googleReviews}
 							galleryError={Boolean(storageError)}
 							reviewError={false}
 						/>
@@ -84,7 +85,7 @@ export const App = () => {
 						<main>
 							<ReviewsSection
 								config={config}
-								reviews={null}
+								reviews={googleReviews}
 								reviewError={false}
 							/>
 						</main>

@@ -30,6 +30,7 @@ export type Project = {
 
 export type Review = {
 	name: string;
+	reviewUrl?: string;
 	url?: string;
 	photo?: string;
 	rating: number;

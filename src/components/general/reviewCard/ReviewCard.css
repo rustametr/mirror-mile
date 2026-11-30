@@ -24,3 +24,38 @@
 	height: 28px;
 	border-radius: 50%;
 }
+
+.review {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	transition: border-color .2s;
+}
+
+.review:has(.review-original-link):hover {
+	border-color: var(--blue);
+}
+
+.review-original-link {
+	display: block;
+	margin-top: auto;
+	padding-top: 18px;
+	color: var(--blue);
+	font-size: 13px;
+	font-weight: 700;
+}
+
+.review-original-link::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+}
+
+.review-author-link {
+	position: relative;
+	z-index: 1;
+}
+
+.review:focus-within {
+	border-color: var(--blue);
+}

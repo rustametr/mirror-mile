@@ -48,7 +48,7 @@ export const ReviewsSection = ({
 				<p className="muted reviews-note">
 					{reviewError
 						? 'Google reviews are temporarily unavailable.'
-						: 'Customer reviews will appear here once our Google profile is connected.'}
+						: 'Read our customer reviews directly on Google while the website review feed is being connected.'}
 				</p>
 			)}
 			{(reviews?.url || config.google) && (
@@ -58,7 +58,7 @@ export const ReviewsSection = ({
 					target="_blank"
 					rel="noreferrer"
 				>
-					View on Google Maps ↗
+					Read all reviews on Google ↗
 				</a>
 			)}
 		</section>

@@ -77,3 +77,13 @@
 	font-size: 14px;
 	font-weight: 700;
 }
+
+.project-missing-media {
+	display: grid;
+	place-items: center;
+	aspect-ratio: 4/3;
+	padding: 22px 10px 10px;
+	background: var(--bg);
+	color: var(--muted);
+	font-size: 11px;
+}

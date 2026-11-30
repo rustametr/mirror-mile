@@ -54,9 +54,9 @@ export const ProjectPage = ({ projects, loading, storageError }: ProjectPageProp
 				</div>
 			)}
 			{stages.map((stage) => {
-				const items = media.filter((item) => item.stage === stage && item.id !== cover?.id);
+				const items = media.filter((item) => item.stage === stage);
 
-				if (!items.length) {
+				if (!items.length && stage === 'detail') {
 					return null;
 				}
 
@@ -66,6 +66,7 @@ export const ProjectPage = ({ projects, loading, storageError }: ProjectPageProp
 						key={stage}
 					>
 						<h2>{mediaStageLabels[stage]}</h2>
+						{!items.length && <p className="muted">No {stage} media available.</p>}
 						<div className="project-media-grid">
 							{items.map((item) => (
 								<MediaPreview

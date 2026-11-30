@@ -5,5 +5,5 @@ export const config: Config = {
 	email: '',
 	instagram: 'https://www.instagram.com/mirror_mile_auto_detailing/',
 	facebook: '',
-	google: '',
+	google: 'https://maps.app.goo.gl/sCZEagNRj7VGmQ5Y8',
 };
