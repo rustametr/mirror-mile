@@ -1,8 +1,10 @@
 import { useEffect } from 'react';
-import { Routes, Route, Link, useLocation } from 'react-router-dom';
+import { Routes, Route, Link, Navigate, useLocation } from 'react-router-dom';
 import { SiteLayout } from '../templates/siteLayout/SiteLayout';
 import { HomePage } from '../pages/homePage/HomePage';
 import { AdminPage } from '../pages/adminPage/AdminPage';
+import { LoginPage } from '../pages/loginPage/LoginPage';
+import { useAdminSession } from '../hooks/useAdminSession';
 import { Services } from '../components/organisms/services/Services';
 import { Packages } from '../components/organisms/packages/Packages';
 import { Gallery } from '../components/organisms/gallery/Gallery';
@@ -13,7 +15,8 @@ import { useProjects } from '../hooks/useProjects';
 import './App.css';
 
 export const App = () => {
-	const { projects, add, remove } = useProjects();
+	const { projects, add, remove, loading, storageError } = useProjects();
+	const { signedIn, login, logout } = useAdminSession();
 	const { pathname, hash } = useLocation();
 
 	useEffect(() => {
@@ -38,7 +41,7 @@ export const App = () => {
 							config={config}
 							projects={projects}
 							reviews={null}
-							galleryError={false}
+							galleryError={Boolean(storageError)}
 							reviewError={false}
 						/>
 					}
@@ -66,7 +69,7 @@ export const App = () => {
 							<Gallery
 								config={config}
 								projects={projects}
-								galleryError={false}
+								galleryError={Boolean(storageError)}
 							/>
 						</main>
 					}
@@ -92,16 +95,6 @@ export const App = () => {
 					}
 				/>
 				<Route
-					path="admin"
-					element={
-						<AdminPage
-							projects={projects}
-							add={add}
-							remove={remove}
-						/>
-					}
-				/>
-				<Route
 					path="*"
 					element={
 						<main className="wrap section">
@@ -111,6 +104,33 @@ export const App = () => {
 					}
 				/>
 			</Route>
+			<Route
+				path="login"
+				element={
+					signedIn ? (
+						<Navigate to="/admin" replace />
+					) : (
+						<LoginPage onLogin={login} />
+					)
+				}
+			/>
+			<Route
+				path="admin"
+				element={
+					signedIn ? (
+						<AdminPage
+							projects={projects}
+							add={add}
+							remove={remove}
+							loading={loading}
+							storageError={storageError}
+							onLogout={logout}
+						/>
+					) : (
+						<Navigate to="/login" replace />
+					)
+				}
+			/>
 		</Routes>
 	);
 };

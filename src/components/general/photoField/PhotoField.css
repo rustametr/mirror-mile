@@ -1,0 +1,63 @@
+.photo-field {
+	display: grid;
+	gap: 10px;
+	min-width: 0;
+}
+
+.photo-field-label {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 8px;
+	font-size: 14px;
+}
+
+.photo-field-label small {
+	color: var(--muted);
+	font-size: 11px;
+}
+
+.photo-field-preview {
+	display: grid;
+	place-items: center;
+	aspect-ratio: 4/3;
+	border: 1px dashed var(--line);
+	background: radial-gradient(ellipse at center, #142a3f, var(--bg) 80%);
+	overflow: hidden;
+}
+
+.photo-field-preview img {
+	width: 100%;
+	height: 100%;
+	min-height: 0;
+	object-fit: cover;
+}
+
+.photo-field-empty {
+	display: grid;
+	justify-items: center;
+	gap: 10px;
+	color: var(--muted);
+	font-size: 12px;
+}
+
+.photo-field-empty svg {
+	width: 34px;
+	height: 34px;
+	stroke: var(--blue);
+	stroke-width: 1.4;
+}
+
+.photo-field input {
+	font-size: 12px;
+	padding: 8px;
+}
+
+.photo-field input::file-selector-button {
+	background: var(--panel);
+	color: #f4f5f7;
+	border: 1px solid var(--line);
+	padding: 6px 9px;
+	margin-right: 8px;
+	cursor: pointer;
+}

@@ -1,62 +1,153 @@
-.panel {
-	display: grid;
-	gap: 17px;
+.admin-page {
+	padding-top: 32px !important;
+	padding-bottom: 72px;
 }
 
-.panel label {
+.admin-toolbar {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 16px;
+	flex-wrap: wrap;
+	padding-bottom: 26px;
+	border-bottom: 1px solid var(--line);
+}
+
+.admin-brand {
+	font-size: 27px;
+}
+
+.admin-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.admin-actions .button {
+	min-height: 42px;
+	padding: 8px 17px;
+	font-size: 13px;
+}
+
+.admin-heading {
+	margin: 42px 0 26px;
+}
+
+.admin-heading h1 {
+	margin-bottom: 12px;
+}
+
+.admin-notice {
+	padding: 16px 20px;
+	border: 1px solid var(--line);
+	border-left: 3px solid var(--blue);
+	background: var(--panel);
+	font-size: 13px;
+}
+
+.admin-notice p {
+	margin-top: 5px;
+	color: var(--muted);
+}
+
+.admin-stats {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	margin: 25px 0;
+	padding: 20px;
+	border: 1px solid var(--line);
+	background: var(--panel);
+}
+
+.admin-stats .display {
+	font-size: 42px;
+}
+
+.admin-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+	align-items: start;
+	gap: 30px;
+}
+
+.admin-project-form {
+	display: grid;
+	gap: 20px;
+	padding: 28px;
+	border: 1px solid var(--line);
+	background: var(--panel);
+	min-width: 0;
+}
+
+.admin-project-form label:not(.photo-field) {
 	display: grid;
 	gap: 8px;
 	font-size: 14px;
 }
 
-.panel {
-	border: 1px solid var(--line);
-	padding: 20px;
-	background: var(--panel);
+.admin-project-form h2,
+.admin-projects h2 {
+	font-size: 34px;
 }
 
-.admin {
-	padding-bottom: 70px;
+.admin-project-form > .muted {
+	font-size: 14px;
 }
 
-.admin h1 {
-	margin: 25px 0;
+.admin-photo-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px;
 }
 
-.admin .panel {
-	max-width: 640px;
-	margin: 30px 0;
+.admin-project-list {
+	display: grid;
+	gap: 18px;
+	margin-top: 22px;
 }
 
-.admin .panel h2 {
-	font-size: 30px;
+.admin-project-entry {
+	display: grid;
+	gap: 10px;
+	min-width: 0;
 }
 
-.adminrow {
-	display: flex;
-	align-items: center;
-	gap: 20px;
-	border-bottom: 1px solid var(--line);
-	padding: 15px 0;
+.admin-project-entry > .button {
+	justify-self: end;
+	min-height: 38px;
+	font-size: 12px;
+	padding: 8px 16px;
 }
 
-.adminrow img {
-	width: 100px;
-	height: 75px;
-	object-fit: cover;
+.admin-empty {
+	margin-top: 22px;
+	padding: 28px;
+	border: 1px dashed var(--line);
 }
 
-.adminrow span {
-	flex: 1;
+.admin-success {
+	color: var(--blue);
+	font-size: 14px;
 }
 
 .error {
 	color: #ffb4a9;
+	font-size: 14px;
 }
 
-@media(max-width:760px) {
-	.adminrow img {
-		width: 65px;
-		height: 50px;
+@media (max-width: 950px) {
+	.admin-layout {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (max-width: 540px) {
+	.admin-project-form {
+		padding: 18px;
+	}
+
+	.admin-photo-grid {
+		grid-template-columns: 1fr;
 	}
 }

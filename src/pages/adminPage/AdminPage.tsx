@@ -1,160 +1,232 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '../../components/general/button/Button';
+import { Eyebrow } from '../../components/general/eyebrow/Eyebrow';
+import { FormField } from '../../components/general/formField/FormField';
+import { PhotoField } from '../../components/general/photoField/PhotoField';
+import { ProjectCard } from '../../components/general/projectCard/ProjectCard';
+import { preparePhoto } from '../../lib/preparePhoto';
 import type { Project } from '../../types';
 import './AdminPage.css';
 
 type AdminPageProps = {
 	projects: Project[];
-	add: (project: Project) => void;
-	remove: (id: string) => void;
+	add: (project: Project) => Promise<void>;
+	remove: (id: string) => Promise<void>;
+	loading: boolean;
+	storageError: string;
+	onLogout: () => void;
 };
 
-const readPhoto = (file: File | null): Promise<string> => {
-	if (!file || !file.size) {
-		return Promise.resolve('');
-	}
-
-	if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
-		return Promise.reject(new Error('Choose a JPEG, PNG or WebP image.'));
-	}
-
-	if (file.size > 1024 * 1024) {
-		return Promise.reject(new Error('Use photos smaller than 1 MB for this local demo.'));
-	}
-
-	return new Promise((resolve, reject) => {
-		const reader = new FileReader();
-
-		reader.onload = () => resolve(String(reader.result));
-		reader.onerror = () => reject(new Error('Could not read photo.'));
-		reader.readAsDataURL(file);
-	});
-};
-
-export const AdminPage = ({ projects, add, remove }: AdminPageProps) => {
+export const AdminPage = ({
+	projects,
+	add,
+	remove,
+	loading,
+	storageError,
+	onLogout,
+}: AdminPageProps) => {
 	const [busy, setBusy] = useState(false);
 	const [error, setError] = useState('');
+	const [status, setStatus] = useState('');
+	const [formVersion, setFormVersion] = useState(0);
+	const disabled = busy || loading || Boolean(storageError);
 
 	const publish = async (event: FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
 
-		const form = event.currentTarget;
-		const data = new FormData(form);
+		if (disabled) {
+			return;
+		}
+
+		const data = new FormData(event.currentTarget);
+		const title = String(data.get('title') ?? '').trim();
+
+		setError('');
+		setStatus('');
+
+		if (!title) {
+			setError('Enter a project title.');
+
+			return;
+		}
 
 		setBusy(true);
-		setError('');
 
 		try {
-			const after = await readPhoto(data.get('after') as File);
+			const after = await preparePhoto(data.get('after') as File | null);
 
 			if (!after) {
 				throw new Error('An after photo is required.');
 			}
 
-			const before = await readPhoto(data.get('before') as File);
+			const before = await preparePhoto(data.get('before') as File | null);
 
-			add({
+			await add({
 				id: crypto.randomUUID(),
-				title: String(data.get('title')).trim(),
-				description: String(data.get('description')),
+				title,
+				description: String(data.get('description') ?? '').trim(),
 				after,
 				before,
 				date: new Date().toISOString(),
 			});
 
-			form.reset();
-		} catch (e) {
-			setError(e instanceof Error ? e.message : 'Unable to save project.');
+			setFormVersion((version) => version + 1);
+			setStatus('Project saved. It is now visible in your local portfolio.');
+		} catch (cause) {
+			setError(cause instanceof Error ? cause.message : 'Unable to save project.');
 		} finally {
 			setBusy(false);
 		}
 	};
 
-	const deleteProject = (id: string) => {
+	const deleteProject = async (project: Project) => {
+		if (disabled || !window.confirm('Delete "' + project.title + '" from your portfolio?')) {
+			return;
+		}
+
+		setBusy(true);
+		setError('');
+		setStatus('');
+
 		try {
-			remove(id);
+			await remove(project.id);
+			setStatus('Project removed from your local portfolio.');
 		} catch {
 			setError('Unable to delete project.');
+		} finally {
+			setBusy(false);
 		}
 	};
 
 	return (
-		<main className="admin wrap">
-			<Link to="/">← Back to website</Link>
-			<h1>Studio dashboard.</h1>
-			<p className="muted">
-				Local preview only. No authentication; projects are saved in this browser and are not published to other visitors.
-			</p>
-			<form
-				className="panel"
-				onSubmit={publish}
-			>
-				<h2>Add recent work</h2>
-				<label>
-					Vehicle / project title
-					<input
-						name="title"
-						required
-						maxLength={100}
-					/>
-				</label>
-				<label>
-					Description
-					<textarea
-						name="description"
-						rows={4}
-						maxLength={1000}
-					/>
-				</label>
-				<label>
-					After photo
-					<input
-						type="file"
-						name="after"
-						accept="image/jpeg,image/png,image/webp"
-						required
-					/>
-				</label>
-				<label>
-					Before photo
-					<input
-						type="file"
-						name="before"
-						accept="image/jpeg,image/png,image/webp"
-					/>
-				</label>
-				<Button disabled={busy}>
-					{busy ? 'Saving…' : 'Save locally'}
-				</Button>
-			</form>
-			<h2>Local projects</h2>
-			{projects.map((project) => (
-				<div
-					className="adminrow"
-					key={project.id}
-				>
-					<img
-						src={project.after}
-						alt=""
-					/>
-					<span>{project.title}</span>
+		<main className="admin admin-page wrap">
+			<div className="admin-toolbar">
+				<Link className="admin-brand display" to="/">
+					MIRROR<span className="blue">MILE</span>
+				</Link>
+				<div className="admin-actions">
+					<Link
+						className="button outline"
+						to="/gallery"
+					>
+						View portfolio ↗
+					</Link>
 					<Button
 						className="outline"
-						onClick={() => deleteProject(project.id)}
+						onClick={onLogout}
+						disabled={busy}
 					>
-						Delete
+						Sign out
 					</Button>
 				</div>
-			))}
-			{error && (
-				<p
-					role="alert"
-					className="error"
-				>
-					{error}
+			</div>
+			<div className="admin-heading">
+				<Eyebrow>OWNER DASHBOARD</Eyebrow>
+				<h1>Studio <em>dashboard.</em></h1>
+				<p className="muted">Manage your recent detailing work.</p>
+			</div>
+			<div className="admin-notice">
+				<strong>Local development mode</strong>
+				<p>
+					Projects are stored in this browser and are not published to other visitors.
+					Production authentication and shared storage are not connected.
 				</p>
-			)}
+			</div>
+			<div className="admin-stats">
+				<span className="display blue">{projects.length}</span>
+				<span>Portfolio projects</span>
+			</div>
+			<div className="admin-layout">
+				<form
+					className="panel admin-project-form"
+					key={formVersion}
+					onSubmit={publish}
+				>
+					<h2>Add a project</h2>
+					<p className="muted">Upload your recent before-and-after work.</p>
+					<FormField
+						label="Vehicle / project title"
+						name="title"
+						placeholder="e.g. Toyota Camry — Full Detail"
+						maxLength={100}
+						required
+						disabled={disabled}
+					/>
+					<label>
+						Description
+						<textarea
+							name="description"
+							rows={4}
+							maxLength={1000}
+							placeholder="Describe the work performed..."
+							disabled={disabled}
+						/>
+					</label>
+					<div className="admin-photo-grid">
+						<PhotoField
+							name="before"
+							label="Before photo"
+							disabled={disabled}
+						/>
+						<PhotoField
+							name="after"
+							label="After photo"
+							required
+							disabled={disabled}
+						/>
+					</div>
+					<Button
+						type="submit"
+						disabled={disabled}
+					>
+						{busy ? 'Saving…' : 'Add to portfolio'}
+					</Button>
+					{loading && <p className="muted">Loading portfolio…</p>}
+					{(storageError || error) && (
+						<p
+							className="error"
+							role="alert"
+						>
+							{storageError || error}
+						</p>
+					)}
+					{status && (
+						<p
+							className="admin-success"
+							role="status"
+						>
+							{status}
+						</p>
+					)}
+				</form>
+				<section
+					className="admin-projects"
+					aria-label="Existing portfolio projects"
+				>
+					<h2>Recent projects</h2>
+					{!loading && !projects.length && (
+						<p className="admin-empty muted">No projects yet. Add your first detail using the form.</p>
+					)}
+					<div className="admin-project-list">
+						{projects.map((project) => (
+							<div
+								className="admin-project-entry"
+								key={project.id}
+							>
+								<ProjectCard project={project} />
+								<Button
+									className="outline"
+									disabled={disabled}
+									onClick={() => void deleteProject(project)}
+								>
+									Delete project
+								</Button>
+							</div>
+						))}
+					</div>
+				</section>
+			</div>
 		</main>
 	);
 };

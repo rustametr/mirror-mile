@@ -1,36 +1,61 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { Project } from '../types';
-
-const key = 'mirror-mile-projects-v1';
-
-const loadProjects = (): Project[] => {
-	try {
-		const data = JSON.parse(localStorage.getItem(key) ?? '[]');
-
-		return Array.isArray(data) ? data : [];
-	} catch {
-		return [];
-	}
-};
+import { readProjects, writeProjects } from '../lib/projectStorage';
 
 export const useProjects = () => {
-	const [projects, setProjects] = useState<Project[]>(loadProjects);
+	const [projects, setProjects] = useState<Project[]>([]);
+	const [loading, setLoading] = useState(true);
+	const [storageError, setStorageError] = useState('');
 
-	const save = (next: Project[]) => {
-		localStorage.setItem(key, JSON.stringify(next));
+	useEffect(() => {
+		let active = true;
+
+		const load = async () => {
+			try {
+				const saved = await readProjects();
+
+				if (active) {
+					setProjects(saved);
+				}
+			} catch {
+				if (active) {
+					setStorageError('Portfolio storage is unavailable in this browser.');
+				}
+			} finally {
+				if (active) {
+					setLoading(false);
+				}
+			}
+		};
+
+		void load();
+
+		return () => {
+			active = false;
+		};
+	}, []);
+
+	const save = async (next: Project[]): Promise<void> => {
+		if (loading || storageError) {
+			throw new Error('Portfolio storage is not ready.');
+		}
+
+		await writeProjects(next);
 		setProjects(next);
 	};
 
-	const add = (project: Project) => {
-		save([project, ...projects]);
+	const add = async (project: Project): Promise<void> => {
+		await save([project, ...projects]);
 	};
 
-	const remove = (id: string) => {
-		save(projects.filter((p) => p.id !== id));
+	const remove = async (id: string): Promise<void> => {
+		await save(projects.filter((project) => project.id !== id));
 	};
 
 	return {
 		projects,
+		loading,
+		storageError,
 		add,
 		remove,
 	};

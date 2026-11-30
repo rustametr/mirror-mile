@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import type { Config } from '../../../types';
+import { InstagramLink } from '../../general/instagramLink/InstagramLink';
 import './Header.css';
 
 type HeaderProps = {
@@ -44,12 +45,15 @@ export const Header = ({ config, menu, setMenu }: HeaderProps) => {
 						</a>
 					)}
 				</nav>
-				<Link
-					className="button primary header-book"
-					to="/#contact"
-				>
-					Book now
-				</Link>
+				<div className="header-actions">
+					<InstagramLink href={config.instagram} />
+					<Link
+						className="button primary header-book"
+						to="/#contact"
+					>
+						Book now
+					</Link>
+				</div>
 			</div>
 		</header>
 	);
