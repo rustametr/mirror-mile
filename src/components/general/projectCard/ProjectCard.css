@@ -1,7 +1,15 @@
 .project {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
 	border: 1px solid var(--line);
 	padding: 20px;
 	background: var(--panel);
+	transition: border-color .2s;
+}
+
+.project:hover {
+	border-color: var(--blue);
 }
 
 .photos {
@@ -10,33 +18,62 @@
 }
 
 .photos.pair {
-	grid-template-columns: 1fr 1fr;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .photos figure {
 	margin: 0;
 	position: relative;
-}
-
-.photos img {
-	width: 100%;
-	aspect-ratio: 4/3;
-	object-fit: cover;
+	min-width: 0;
 }
 
 .photos figcaption {
 	position: absolute;
-	bottom: 8px;
+	top: 8px;
 	left: 8px;
 	background: #05080bda;
 	padding: 4px 8px;
 	font-size: 10px;
+	text-transform: uppercase;
+	pointer-events: none;
+}
+
+.project-meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-top: 15px;
+	color: var(--muted);
+	font-size: 11px;
+	text-transform: uppercase;
+	letter-spacing: .08em;
 }
 
 .project h3 {
-	margin-top: 15px;
+	margin-top: 10px;
 }
 
 .project p {
 	color: var(--muted);
+}
+
+.project-description {
+	display: -webkit-box;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	margin: 10px 0 20px;
+}
+
+.project-view-link {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 8px;
+	margin-top: auto;
+	padding-top: 15px;
+	border-top: 1px solid var(--line);
+	color: var(--blue);
+	font-size: 14px;
+	font-weight: 700;
 }

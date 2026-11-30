@@ -25,7 +25,7 @@ export const Footer = () => {
 				{config.google && (
 					<a href={config.google}>Google</a>
 				)}
-				<Link to="/gallery">Our work</Link>
+				<Link to="/#work">Our work</Link>
 				<Link to="/reviews">Reviews</Link>
 			</div>
 			<span>© {new Date().getFullYear()} Mirror Mile Auto Detailing</span>

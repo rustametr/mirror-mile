@@ -1,16 +1,18 @@
-import { useState, type FormEvent } from 'react';
+import { useState } from 'react';
+import type { FormEvent } from 'react';
 import { Button } from '../../components/general/button/Button';
 import { Eyebrow } from '../../components/general/eyebrow/Eyebrow';
 import { FormField } from '../../components/general/formField/FormField';
-import { PhotoField } from '../../components/general/photoField/PhotoField';
+import { ProjectMediaEditor } from '../../components/general/projectMediaEditor/ProjectMediaEditor';
 import { ProjectCard } from '../../components/general/projectCard/ProjectCard';
-import { preparePhoto } from '../../lib/preparePhoto';
-import type { Project } from '../../types';
+import { getProjectCover, getProjectMedia } from '../../lib/projectMedia';
+import type { Project, ProjectMedia } from '../../types';
 import './AdminPage.css';
 
 type AdminPageProps = {
 	projects: Project[];
 	add: (project: Project) => Promise<void>;
+	update: (project: Project) => Promise<void>;
 	remove: (id: string) => Promise<void>;
 	loading: boolean;
 	storageError: string;
@@ -19,15 +21,47 @@ type AdminPageProps = {
 export const AdminPage = ({
 	projects,
 	add,
+	update,
 	remove,
 	loading,
 	storageError,
 }: AdminPageProps) => {
 	const [busy, setBusy] = useState(false);
+	const [processing, setProcessing] = useState(false);
 	const [error, setError] = useState('');
 	const [status, setStatus] = useState('');
-	const [formVersion, setFormVersion] = useState(0);
-	const disabled = busy || loading || Boolean(storageError);
+	const [editing, setEditing] = useState<Project | null>(null);
+	const [title, setTitle] = useState('');
+	const [description, setDescription] = useState('');
+	const [media, setMedia] = useState<ProjectMedia[]>([]);
+	const [coverId, setCoverId] = useState('');
+	const disabled = busy || processing || loading || Boolean(storageError);
+
+	const changeMedia = (nextMedia: ProjectMedia[], nextCoverId: string) => {
+		setMedia(nextMedia);
+		setCoverId(nextCoverId);
+	};
+
+	const reset = () => {
+		setEditing(null);
+		setTitle('');
+		setDescription('');
+		setMedia([]);
+		setCoverId('');
+		setError('');
+	};
+
+	const edit = (project: Project) => {
+		const items = getProjectMedia(project);
+		setEditing(project);
+		setTitle(project.title);
+		setDescription(project.description);
+		setMedia(items);
+		setCoverId(getProjectCover(project, items)?.id ?? '');
+		setError('');
+		setStatus('');
+		document.getElementById('project-editor')?.scrollIntoView({ behavior: 'smooth' });
+	};
 
 	const publish = async (event: FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
@@ -36,14 +70,11 @@ export const AdminPage = ({
 			return;
 		}
 
-		const data = new FormData(event.currentTarget);
-		const title = String(data.get('title') ?? '').trim();
-
 		setError('');
 		setStatus('');
 
-		if (!title) {
-			setError('Enter a project title.');
+		if (!title.trim() || !media.length) {
+			setError('Enter a project title and add at least one photo or video.');
 
 			return;
 		}
@@ -51,25 +82,25 @@ export const AdminPage = ({
 		setBusy(true);
 
 		try {
-			const after = await preparePhoto(data.get('after') as File | null);
+			const project: Project = {
+				id: editing?.id ?? crypto.randomUUID(),
+				title: title.trim(),
+				description: description.trim(),
+				before: '',
+				after: '',
+				date: editing?.date ?? new Date().toISOString(),
+				media,
+				coverId: media.some((item) => item.id === coverId) ? coverId : media[0].id,
+			};
 
-			if (!after) {
-				throw new Error('An after photo is required.');
+			if (editing) {
+				await update(project);
+			} else {
+				await add(project);
 			}
 
-			const before = await preparePhoto(data.get('before') as File | null);
-
-			await add({
-				id: crypto.randomUUID(),
-				title,
-				description: String(data.get('description') ?? '').trim(),
-				after,
-				before,
-				date: new Date().toISOString(),
-			});
-
-			setFormVersion((version) => version + 1);
-			setStatus('Project saved. It is now visible in your local portfolio.');
+			reset();
+			setStatus(editing ? 'Project updated.' : 'Project added to your local portfolio.');
 		} catch (cause) {
 			setError(cause instanceof Error ? cause.message : 'Unable to save project.');
 		} finally {
@@ -88,7 +119,12 @@ export const AdminPage = ({
 
 		try {
 			await remove(project.id);
-			setStatus('Project removed from your local portfolio.');
+
+			if (editing?.id === project.id) {
+				reset();
+			}
+
+			setStatus('Project removed.');
 		} catch {
 			setError('Unable to delete project.');
 		} finally {
@@ -101,7 +137,7 @@ export const AdminPage = ({
 			<div className="admin-heading">
 				<Eyebrow>OWNER DASHBOARD</Eyebrow>
 				<h1>Studio <em>dashboard.</em></h1>
-				<p className="muted">Manage your recent detailing work.</p>
+				<p className="muted">Manage project pages, photos and videos.</p>
 			</div>
 			<div className="admin-stats">
 				<span className="display blue">{projects.length}</span>
@@ -109,89 +145,85 @@ export const AdminPage = ({
 			</div>
 			<div className="admin-layout">
 				<form
+					id="project-editor"
 					className="panel admin-project-form"
-					key={formVersion}
 					onSubmit={publish}
 				>
-					<h2>Add a project</h2>
-					<p className="muted">Upload your recent before-and-after work.</p>
+					<h2>{editing ? 'Edit project' : 'Add a project'}</h2>
+					<p className="muted">Create a portfolio preview and a dedicated project page.</p>
 					<FormField
 						label="Vehicle / project title"
 						name="title"
 						placeholder="e.g. Toyota Camry — Full Detail"
 						maxLength={100}
 						required
+						value={title}
+						onChange={(event) => setTitle(event.target.value)}
 						disabled={disabled}
 					/>
 					<label>
 						Description
 						<textarea
 							name="description"
-							rows={4}
-							maxLength={1000}
-							placeholder="Describe the work performed..."
+							rows={5}
+							maxLength={3000}
+							value={description}
+							onChange={(event) => setDescription(event.target.value)}
 							disabled={disabled}
 						/>
 					</label>
-					<div className="admin-photo-grid">
-						<PhotoField
-							name="before"
-							label="Before photo"
-							disabled={disabled}
-						/>
-						<PhotoField
-							name="after"
-							label="After photo"
-							required
-							disabled={disabled}
-						/>
-					</div>
-					<Button
-						type="submit"
+					<ProjectMediaEditor
+						key={editing?.id ?? 'new'}
+						media={media}
+						coverId={coverId}
 						disabled={disabled}
-					>
-						{busy ? 'Saving…' : 'Add to portfolio'}
+						onChange={changeMedia}
+						onBusyChange={setProcessing}
+					/>
+					<Button type="submit" disabled={disabled}>
+						{busy ? 'Saving…' : editing ? 'Save changes' : 'Add to portfolio'}
 					</Button>
+					{editing && (
+						<Button
+							type="button"
+							className="outline"
+							disabled={disabled}
+							onClick={reset}
+						>
+							Cancel editing
+						</Button>
+					)}
 					{loading && <p className="muted">Loading portfolio…</p>}
-					{(storageError || error) && (
-						<p
-							className="error"
-							role="alert"
-						>
-							{storageError || error}
-						</p>
-					)}
-					{status && (
-						<p
-							className="admin-success"
-							role="status"
-						>
-							{status}
-						</p>
-					)}
+					{(storageError || error) && <p className="error" role="alert">{storageError || error}</p>}
+					{status && <p className="admin-success" role="status">{status}</p>}
 				</form>
-				<section
-					className="admin-projects"
-					aria-label="Existing portfolio projects"
-				>
+				<section className="admin-projects" aria-label="Existing portfolio projects">
 					<h2>Recent projects</h2>
 					{!loading && !projects.length && (
 						<p className="admin-empty muted">No projects yet. Add your first detail using the form.</p>
 					)}
 					<div className="admin-project-list">
 						{projects.map((project) => (
-							<div
-								className="admin-project-entry"
-								key={project.id}
-							>
+							<div className="admin-project-entry" key={project.id}>
 								<ProjectCard project={project} />
-								<Button
-									className="outline"
-									disabled={disabled}
-									onClick={() => void deleteProject(project)}
-								>
-									Delete project
-								</Button>
+								<div className="admin-project-actions">
+									<Button
+										type="button"
+										className="outline"
+										disabled={disabled}
+										onClick={() => edit(project)}
+									>
+										Edit project
+									</Button>
+									<Button
+										type="button"
+										className="outline"
+										disabled={disabled}
+										onClick={() => void deleteProject(project)}
+									>
+										Delete project
+									</Button>
+								</div>
 							</div>
 						))}
 					</div>

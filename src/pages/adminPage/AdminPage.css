@@ -107,3 +107,16 @@
 		grid-template-columns: 1fr;
 	}
 }
+
+.admin-project-actions {
+	display: flex;
+	justify-content: flex-end;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.admin-project-actions .button {
+	min-height: 38px;
+	font-size: 12px;
+	padding: 8px 16px;
+}

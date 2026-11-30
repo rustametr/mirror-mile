@@ -48,6 +48,10 @@ export const useProjects = () => {
 		await save([project, ...projects]);
 	};
 
+	const update = async (project: Project): Promise<void> => {
+		await save(projects.map((item) => item.id === project.id ? project : item));
+	};
+
 	const remove = async (id: string): Promise<void> => {
 		await save(projects.filter((project) => project.id !== id));
 	};
@@ -57,6 +61,7 @@ export const useProjects = () => {
 		loading,
 		storageError,
 		add,
+		update,
 		remove,
 	};
 };

@@ -37,7 +37,7 @@ export const Header = ({ config, menu, setMenu }: HeaderProps) => {
 					<Link to="/#services">Services</Link>
 					<Link to="/#packages">Packages</Link>
 					<Link to="/#process">Process</Link>
-					<Link to="/gallery">Our work</Link>
+					<Link to="/#work">Our work</Link>
 					<Link to="/#contact">Contact</Link>
 					{config.phone && (
 						<a href={'tel:' + config.phone.replace(/[^+\d]/g, '')}>

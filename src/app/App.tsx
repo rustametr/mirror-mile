@@ -9,7 +9,7 @@ import { LoginPage } from '../pages/loginPage/LoginPage';
 import { useAdminSession } from '../hooks/useAdminSession';
 import { Services } from '../components/organisms/services/Services';
 import { Packages } from '../components/organisms/packages/Packages';
-import { Gallery } from '../components/organisms/gallery/Gallery';
+import { ProjectPage } from '../pages/projectPage/ProjectPage';
 import { ReviewsSection } from '../components/organisms/reviewsSection/ReviewsSection';
 import { Contact } from '../components/organisms/contact/Contact';
 import { config } from '../data/config';
@@ -17,7 +17,7 @@ import { useProjects } from '../hooks/useProjects';
 import './App.css';
 
 export const App = () => {
-	const { projects, add, remove, loading, storageError } = useProjects();
+	const { projects, add, update, remove, loading, storageError } = useProjects();
 	const { signedIn, login, logout } = useAdminSession();
 	const { pathname, hash } = useLocation();
 
@@ -66,14 +66,16 @@ export const App = () => {
 				/>
 				<Route
 					path="gallery"
+					element={<Navigate to="/#work" replace />}
+				/>
+				<Route
+					path="projects/:projectId"
 					element={
-						<main>
-							<Gallery
-								config={config}
-								projects={projects}
-								galleryError={Boolean(storageError)}
-							/>
-						</main>
+						<ProjectPage
+							projects={projects}
+							loading={loading}
+							storageError={storageError}
+						/>
 					}
 				/>
 				<Route
@@ -132,6 +134,7 @@ export const App = () => {
 						<AdminPage
 							projects={projects}
 							add={add}
+							update={update}
 							remove={remove}
 							loading={loading}
 							storageError={storageError}

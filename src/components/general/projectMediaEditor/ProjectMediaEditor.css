@@ -1,0 +1,54 @@
+.project-media-editor,
+.media-editor-upload,
+.media-editor-list,
+.media-editor-item-info {
+	display: grid;
+	gap: 12px;
+	min-width: 0;
+}
+
+.media-editor-upload {
+	padding: 16px;
+	border: 1px dashed var(--line);
+	background: var(--bg);
+}
+
+.project-media-editor p,
+.project-media-editor small {
+	font-size: 12px;
+}
+
+.media-editor-error {
+	color: #ffb4a9;
+}
+
+.media-editor-list {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.media-editor-item {
+	min-width: 0;
+	border: 1px solid var(--line);
+	background: var(--bg);
+}
+
+.media-editor-item-info {
+	padding: 12px;
+}
+
+.media-editor-name {
+	font-size: 13px;
+	overflow-wrap: anywhere;
+}
+
+.media-editor-item-info .button {
+	min-height: 36px;
+	font-size: 12px;
+	padding: 8px;
+}
+
+@media (max-width: 540px) {
+	.media-editor-list {
+		grid-template-columns: 1fr;
+	}
+}
