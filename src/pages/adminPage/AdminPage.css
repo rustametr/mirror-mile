@@ -1,53 +1,9 @@
-.admin-page {
-	padding-top: 32px !important;
-	padding-bottom: 72px;
-}
-
-.admin-toolbar {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	gap: 16px;
-	flex-wrap: wrap;
-	padding-bottom: 26px;
-	border-bottom: 1px solid var(--line);
-}
-
-.admin-brand {
-	font-size: 27px;
-}
-
-.admin-actions {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 10px;
-}
-
-.admin-actions .button {
-	min-height: 42px;
-	padding: 8px 17px;
-	font-size: 13px;
-}
-
 .admin-heading {
 	margin: 42px 0 26px;
 }
 
 .admin-heading h1 {
 	margin-bottom: 12px;
-}
-
-.admin-notice {
-	padding: 16px 20px;
-	border: 1px solid var(--line);
-	border-left: 3px solid var(--blue);
-	background: var(--panel);
-	font-size: 13px;
-}
-
-.admin-notice p {
-	margin-top: 5px;
-	color: var(--muted);
 }
 
 .admin-stats {

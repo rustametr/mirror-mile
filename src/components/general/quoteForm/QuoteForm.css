@@ -12,3 +12,14 @@
 	font-size: 14px;
 	color: var(--muted);
 }
+
+.quote-form .quote-demo-notice {
+	padding: 12px 14px;
+	border-left: 2px solid var(--blue);
+	background: var(--bg);
+	font-size: 12px;
+}
+
+.quote-form .quote-form-error {
+	color: #ffb4a9;
+}

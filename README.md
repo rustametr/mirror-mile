@@ -12,9 +12,9 @@ Edit src/data/config.ts for your verified phone, email, Facebook and Google prof
 
 The public home page reproduces the supplied screenshot layout. Images in public/images are low-resolution crops of the supplied references (replace with original full-resolution assets before publishing). The typeface is an approximation loaded from Google Fonts with fallbacks.
 
-Public routes: /, /services, /packages, /gallery, /reviews, /contact. Owner routes: /login and /admin (not linked from public navigation). Home navigation uses React Router links with section hashes. Configure host SPA fallback.
+Public routes: /, /services, /packages, /gallery, /reviews, /contact. Owner routes: /login, /admin and /admin/inquiries (not linked from public navigation). Home navigation uses React Router links with section hashes. Configure host SPA fallback.
 
-Gallery uploads are stored in IndexedDB in the current browser. Existing localStorage projects are imported on first use. Owner access is a development-only demo, not real authentication. Google review UI is ready but live reviews require future integration. Quote form prepares a message, opens an email draft if configured, or lets customers copy the request and open Instagram; it does not automatically transmit submissions. The demo login is disabled in production builds.
+Gallery uploads are stored in IndexedDB in the current browser. Existing localStorage projects are imported on first use. Owner access is a development-only demo, not real authentication. Google review UI is ready but live reviews require future integration. In production, the quote form prepares a message, opens an email draft if configured, or lets customers copy the request and open Instagram; it does not automatically transmit submissions. The demo login is disabled in production builds.
 
 ## Component organization
 
@@ -32,3 +32,7 @@ The local session is held in sessionStorage; /admin redirects to /login when sig
 Production builds disable owner login until a real authentication provider is integrated.
 
 Add a title, description and after photo, optionally a before photo. Images up to 20 MB are resized to a maximum dimension of 1600 pixels. Saved projects immediately appear in the local gallery carousel, and can be deleted from the dashboard. IndexedDB storage is browser/origin-specific and subject to browser quotas and eviction. It does not publish images to other devices or visitors. A backend or managed storage and authentication service is required for that.
+
+## Local inquiry inbox
+
+In development, submit the quote form using sample data. Open /admin/inquiries after demo login to see the inquiry, search/filter it, update its status or delete it. The owner navbar is shared by both admin routes. Inquiry data persists in localStorage on the same browser and origin; other devices cannot access it. Production quote submissions retain the existing email/Instagram handoff and do not store inquiries locally. Real customer data must use a secure backend.

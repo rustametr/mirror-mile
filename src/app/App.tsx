@@ -3,6 +3,8 @@ import { Routes, Route, Link, Navigate, useLocation } from 'react-router-dom';
 import { SiteLayout } from '../templates/siteLayout/SiteLayout';
 import { HomePage } from '../pages/homePage/HomePage';
 import { AdminPage } from '../pages/adminPage/AdminPage';
+import { InquiriesPage } from '../pages/inquiriesPage/InquiriesPage';
+import { AdminLayout } from '../templates/adminLayout/AdminLayout';
 import { LoginPage } from '../pages/loginPage/LoginPage';
 import { useAdminSession } from '../hooks/useAdminSession';
 import { Services } from '../components/organisms/services/Services';
@@ -118,19 +120,29 @@ export const App = () => {
 				path="admin"
 				element={
 					signedIn ? (
+						<AdminLayout onLogout={logout} />
+					) : (
+						<Navigate to="/login" replace />
+					)
+				}
+			>
+				<Route
+					index
+					element={
 						<AdminPage
 							projects={projects}
 							add={add}
 							remove={remove}
 							loading={loading}
 							storageError={storageError}
-							onLogout={logout}
 						/>
-					) : (
-						<Navigate to="/login" replace />
-					)
-				}
-			/>
+					}
+				/>
+				<Route
+					path="inquiries"
+					element={<InquiriesPage />}
+				/>
+			</Route>
 		</Routes>
 	);
 };

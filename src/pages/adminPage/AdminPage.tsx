@@ -1,5 +1,4 @@
 import { useState, type FormEvent } from 'react';
-import { Link } from 'react-router-dom';
 import { Button } from '../../components/general/button/Button';
 import { Eyebrow } from '../../components/general/eyebrow/Eyebrow';
 import { FormField } from '../../components/general/formField/FormField';
@@ -15,7 +14,6 @@ type AdminPageProps = {
 	remove: (id: string) => Promise<void>;
 	loading: boolean;
 	storageError: string;
-	onLogout: () => void;
 };
 
 export const AdminPage = ({
@@ -24,7 +22,6 @@ export const AdminPage = ({
 	remove,
 	loading,
 	storageError,
-	onLogout,
 }: AdminPageProps) => {
 	const [busy, setBusy] = useState(false);
 	const [error, setError] = useState('');
@@ -100,38 +97,11 @@ export const AdminPage = ({
 	};
 
 	return (
-		<main className="admin admin-page wrap">
-			<div className="admin-toolbar">
-				<Link className="admin-brand display" to="/">
-					MIRROR<span className="blue">MILE</span>
-				</Link>
-				<div className="admin-actions">
-					<Link
-						className="button outline"
-						to="/gallery"
-					>
-						View portfolio ↗
-					</Link>
-					<Button
-						className="outline"
-						onClick={onLogout}
-						disabled={busy}
-					>
-						Sign out
-					</Button>
-				</div>
-			</div>
+		<section className="admin-portfolio">
 			<div className="admin-heading">
 				<Eyebrow>OWNER DASHBOARD</Eyebrow>
 				<h1>Studio <em>dashboard.</em></h1>
 				<p className="muted">Manage your recent detailing work.</p>
-			</div>
-			<div className="admin-notice">
-				<strong>Local development mode</strong>
-				<p>
-					Projects are stored in this browser and are not published to other visitors.
-					Production authentication and shared storage are not connected.
-				</p>
 			</div>
 			<div className="admin-stats">
 				<span className="display blue">{projects.length}</span>
@@ -227,6 +197,6 @@ export const AdminPage = ({
 					</div>
 				</section>
 			</div>
-		</main>
+		</section>
 	);
 };

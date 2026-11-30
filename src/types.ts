@@ -31,3 +31,19 @@ export type Reviews = {
 	url?: string;
 	reviews: Review[];
 };
+
+export type InquiryStatus = 'new' | 'contacted' | 'booked' | 'closed';
+
+export type InquiryInput = {
+	name: string;
+	contact: string;
+	vehicle: string;
+	address: string;
+	service: string;
+};
+
+export type Inquiry = InquiryInput & {
+	id: string;
+	createdAt: string;
+	status: InquiryStatus;
+};

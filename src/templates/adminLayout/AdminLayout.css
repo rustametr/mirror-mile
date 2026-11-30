@@ -1,0 +1,19 @@
+.admin-layout-shell {
+	padding-top: 32px !important;
+	padding-bottom: 72px;
+	min-height: 100svh;
+}
+
+.admin-local-notice {
+	margin-top: 24px;
+	padding: 16px 20px;
+	border: 1px solid var(--line);
+	border-left: 3px solid var(--blue);
+	background: var(--panel);
+	font-size: 13px;
+}
+
+.admin-local-notice p {
+	margin-top: 5px;
+	color: var(--muted);
+}
