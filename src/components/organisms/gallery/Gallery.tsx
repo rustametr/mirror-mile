@@ -2,6 +2,7 @@ import type { Config, Project } from '../../../types';
 import { ProjectCard } from '../../general/projectCard/ProjectCard';
 import { Eyebrow } from '../../general/eyebrow/Eyebrow';
 import { ProjectPlaceholder } from '../../general/projectPlaceholder/ProjectPlaceholder';
+import { Carousel } from '../../general/carousel/Carousel';
 import './Gallery.css';
 
 type GalleryProps = {
@@ -10,7 +11,32 @@ type GalleryProps = {
 	galleryError: boolean;
 };
 
+const placeholders = [
+	{ title: 'Exterior detailing', description: 'Exterior cleaning, wheel care and a mirror finish.' },
+	{ title: 'Interior revival', description: 'Interior cleaning and attention to the finer details.' },
+	{ title: 'Full detailing', description: 'Complete interior and exterior transformations.' },
+	{ title: 'Interior reset', description: 'A refreshed cabin and carefully cleaned surfaces.' },
+	{ title: 'Quick shine', description: 'Regular care for a clean, polished vehicle.' },
+	{ title: 'Premium deep clean', description: 'Extra attention to the areas that need it most.' },
+];
+
 export const Gallery = ({ config, projects, galleryError }: GalleryProps) => {
+	const cards = projects.length > 0
+		? projects.map((project) => (
+			<ProjectCard
+				key={project.id}
+				project={project}
+			/>
+		))
+		: placeholders.map(({ title, description }, index) => (
+			<ProjectPlaceholder
+				key={title}
+				number={String(index + 1).padStart(2, '0')}
+				title={title}
+				description={description}
+			/>
+		));
+
 	return (
 		<section
 			className="section dark"
@@ -20,34 +46,10 @@ export const Gallery = ({ config, projects, galleryError }: GalleryProps) => {
 				<Eyebrow>THE PORTFOLIO</Eyebrow>
 				<h2>Results worth reflecting on.</h2>
 				<p className="muted">Recent vehicles, real transformations.</p>
-				<div className="projects">
-					{projects.length > 0 ? (
-						projects.map((project) => (
-							<ProjectCard
-								key={project.id}
-								project={project}
-							/>
-						))
-					) : (
-						<>
-							<ProjectPlaceholder
-								number="01"
-								title="Exterior detailing"
-								description="Exterior cleaning, wheel care and a mirror finish."
-							/>
-							<ProjectPlaceholder
-								number="02"
-								title="Interior revival"
-								description="Interior cleaning and attention to the finer details."
-							/>
-							<ProjectPlaceholder
-								number="03"
-								title="Full detailing"
-								description="Complete interior and exterior transformations."
-							/>
-						</>
-					)}
-				</div>
+				<Carousel
+					label="Projects"
+					items={cards}
+				/>
 				{!projects.length && (
 					<div className="gallery-note">
 						{galleryError

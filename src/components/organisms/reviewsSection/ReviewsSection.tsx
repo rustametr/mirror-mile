@@ -2,6 +2,7 @@ import type { Config, Reviews } from '../../../types';
 import { ReviewCard } from '../../general/reviewCard/ReviewCard';
 import { Eyebrow } from '../../general/eyebrow/Eyebrow';
 import { ReviewPlaceholder } from '../../general/reviewPlaceholder/ReviewPlaceholder';
+import { Carousel } from '../../general/carousel/Carousel';
 import './ReviewsSection.css';
 
 type ReviewsSectionProps = {
@@ -15,6 +16,17 @@ export const ReviewsSection = ({
 	reviews,
 	reviewError,
 }: ReviewsSectionProps) => {
+	const cards = reviews?.reviews.length
+		? reviews.reviews.map((review, index) => (
+			<ReviewCard
+				key={index}
+				review={review}
+			/>
+		))
+		: Array.from({ length: 6 }, (_, index) => (
+			<ReviewPlaceholder key={index} />
+		));
+
 	return (
 		<section
 			className="wrap section"
@@ -28,22 +40,10 @@ export const ReviewsSection = ({
 					<span>· {reviews.count} Google reviews</span>
 				</p>
 			)}
-			<div className="reviews">
-				{reviews?.reviews.length ? (
-					reviews.reviews.map((review, index) => (
-						<ReviewCard
-							key={index}
-							review={review}
-						/>
-					))
-				) : (
-					<>
-						<ReviewPlaceholder />
-						<ReviewPlaceholder />
-						<ReviewPlaceholder />
-					</>
-				)}
-			</div>
+			<Carousel
+				label="Reviews"
+				items={cards}
+			/>
 			{!reviews?.reviews.length && (
 				<p className="muted reviews-note">
 					{reviewError
